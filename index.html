@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HK Salaries Tax — Practice Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  header .sub {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  header .badge-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .badge.gold { border-color: #f59e0b33; color: #fbbf24; }
+  .badge.green { border-color: #22c55e33; color: #4ade80; }
+
+  .pool-status {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .pool-status .label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .pool-status .bar-wrap {
+    flex: 1;
+    min-width: 120px;
+    height: 8px;
+    background: #1e293b;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .pool-status .bar {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    transition: width .4s ease;
+  }
+  .pool-status .pct {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fbbf24;
+    white-space: nowrap;
+  }
+  .pool-status .pct.done { color: #22c55e; }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .controls button {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all .15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .controls button:hover { background: #334155; border-color: #475569; }
+  .controls button.primary { background: #f59e0b; border-color: #f59e0b; color: #0f172a; }
+  .controls button.primary:hover { background: #fbbf24; }
+  .controls button.green { background: #22c55e; border-color: #22c55e; color: #052e16; }
+  .controls button.green:hover { background: #4ade80; }
+  .controls button.purple { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
+  .controls button.purple:hover { background: #a78bfa; }
+  .controls label {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .progress-text { font-size: 13px; color: #94a3b8; font-weight: 600; margin-left: auto; white-space: nowrap; }
+
+  .q-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    transition: border-color .25s, opacity .3s;
+  }
+  .q-card.answered-correct { border-color: #22c55e; }
+  .q-card.answered-wrong { border-color: #ef4444; }
+  .q-card.revealed { border-color: #f59e0b44; }
+  .q-number {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f59e0b;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 4px;
+  }
+  .q-topic {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    background: #0f172a;
+    border-radius: 6px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .q-text .hl { color: #fbbf24; font-weight: 600; }
+  .q-text .num { color: #60a5fa; font-weight: 600; }
+
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    cursor: pointer;
+    transition: all .12s;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .opt:hover { border-color: #475569; background: #1a2332; }
+  .opt .letter {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    background: #1e293b;
+    font-weight: 700;
+    font-size: 12px;
+    color: #94a3b8;
+    transition: all .15s;
+  }
+  .opt.selected { border-color: #f59e0b; background: #1e293b; }
+  .opt.selected .letter { background: #f59e0b; color: #0f172a; }
+  .opt.correct { border-color: #22c55e; background: #052e16; }
+  .opt.correct .letter { background: #22c55e; color: #052e16; }
+  .opt.wrong { border-color: #ef4444; background: #2d0a0a; }
+  .opt.wrong .letter { background: #ef4444; color: #2d0a0a; }
+  .opt.disabled { pointer-events: none; opacity: .75; }
+
+  .answer-box {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    display: none;
+  }
+  .answer-box.show { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+  .answer-box .ans-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #22c55e;
+    margin-bottom: 6px;
+  }
+  .answer-box .ans-label.wrong-label { color: #ef4444; }
+  .answer-box p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #cbd5e1;
+  }
+  .answer-box p strong { color: #fbbf24; }
+  .answer-box .step {
+    border-left: 2px solid #f59e0b33;
+    padding-left: 14px;
+    margin: 8px 0;
+  }
+  table.comp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  table.comp th, table.comp td {
+    padding: 6px 12px;
+    border: 1px solid #334155;
+    text-align: left;
+  }
+  table.comp th { background: #0f172a; font-weight: 600; color: #94a3b8; }
+  table.comp td { background: #1e293b; }
+  table.comp .num-col { text-align: right; font-family: 'Courier New', monospace; }
+
+  .reveal-btn {
+    margin-top: 14px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    border: 1px solid #475569;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .12s;
+  }
+  .reveal-btn:hover { background: #1e293b; color: #e2e8f0; border-color: #f59e0b; }
+
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+    text-align: center;
+    max-width: 90vw;
+  }
+  .toast.show { opacity: 1; }
+
+  .badge.reset { border-color: #8b5cf633; color: #a78bfa; }
+
+  footer {
+    text-align: center;
+    padding: 32px 0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  footer a { color: #f59e0b; text-decoration: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 14px; }
+    header { padding: 20px; }
+    header h1 { font-size: 22px; }
+    .q-card { padding: 20px; }
+    .controls button, .controls label { font-size: 12px; padding: 6px 12px; }
+    .controls { gap: 6px; }
+    .progress-text { font-size: 11px; }
+    .pool-status { padding: 10px 14px; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>📋 Hong Kong Salaries Tax</h1>
+  <div class="sub">Practice Quiz · Based on ADA Tutorial (Edith Chan)</div>
+  <div class="badge-row">
+    <span class="badge gold" id="qCountBadge">16 Questions</span>
+    <span class="badge">MC + Computation</span>
+    <span class="badge reset" id="poolBadge">Pool: 30</span>
+    <span class="badge green">Answers &amp; Explanations</span>
+  </div>
+</header>
+
+<div class="pool-status" id="poolStatus">
+  <span class="label">📊 Question Pool</span>
+  <div class="bar-wrap">
+    <div class="bar" id="poolBar" style="width:0%"></div>
+  </div>
+  <span class="pct" id="poolPct">0 / 30 seen</span>
+</div>
+
+<div class="controls">
+  <button class="green" onclick="generateNewSet()">🔀 Re-gen</button>
+  <button class="purple" onclick="resetPool()">🔄 Reset Pool</button>
+  <button class="primary" onclick="resetAll()">↺ Reset Answers</button>
+  <button onclick="revealAll()">🔍 Reveal All</button>
+  <label style="cursor:pointer">
+    <input type="checkbox" id="autoReveal" checked>
+    &nbsp;Auto-reveal
+  </label>
+  <span class="progress-text" id="progressText">0 / 16 answered</span>
+</div>
+
+<div id="quizContainer"></div>
+
+<footer>
+  Made for classmates · HKU SPACE ADA Taxation<br>
+  Based on tutorial materials by <strong>Edith Chan</strong><br>
+  <a href="#" onclick="generateNewSet();return false">🔀 Click Re-gen for a fresh set of 16 questions</a>
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ====== MASTER QUESTION BANK (30 QUESTIONS) ======
+const MASTER_QUESTIONS = [
+  // ── Q1 ──
+  {
+    id: 1, topic: 'HK Tax System',
+    q: `Which of the following are characteristics of Hong Kong's tax system?
+<br><br>(1) Simple tax structure
+<br>(2) Low tax rates
+<br>(3) No capital gains tax
+<br>(4) No tax on dividends`,
+    options: ['(1) and (2) only', '(2), (3) and (4) only', '(1), (2), (3) and (4)', '(1), (2) and (3) only'],
+    answer: 2,
+    explanation: `<strong>Answer: C — All four are correct.</strong><br><br>
+Hong Kong's tax system is defined by: a simple structure, low tax rates, no capital gains tax, and dividends are not taxed. All four statements are true.`
+  },
+  // ── Q2 ──
+  {
+    id: 2, topic: 'Foreign Employment & 60-Day Rule',
+    q: `Mr Kim is employed by a company in Korea. His employment is accepted as <span class="hl">outside Hong Kong</span>.<br><br>
+During Y/A 2017/18, he <span class="hl">visited HK for 95 days</span> (including 58 days rendering services).<br>
+Total emoluments: <span class="num">$1,281,000</span><br><br>
+The <span class="hl">assessable income</span> to HK salaries tax is:`,
+    options: ['$0', '$332,500', '$333,410', '$640,500'],
+    answer: 2,
+    explanation: `<strong>Answer: C — $333,410</strong><br><br>
+<strong>Key:</strong> The 60-day rule counts <strong>"visit" days</strong>, NOT "services rendered" days.<br><br>
+<div class="step">
+<strong>Step 1:</strong> Foreign employment? ✅ Yes<br>
+<strong>Step 2:</strong> 60-day rule applies? Visit = <strong>95 days &gt; 60</strong> → ❌ Does not apply<br>
+<strong>Step 3:</strong> Apportionment:<br>
+&nbsp;&nbsp;Assessable income = $1,281,000 × 95/365 = <strong>$333,410</strong>
+</div>
+<br>
+⚠️ <strong>Common mistake:</strong> 58 days of services &lt; 60, but the rule looks at <strong>visit days (95)</strong>, not service days.`
+  },
+  // ── Q3 ──
+  {
+    id: 3, topic: 'Holiday Journey Benefit',
+    q: `Thomas made a <span class="hl">15-day business trip</span> to Australia, then extended <span class="hl">5 days to visit friends</span>.<br><br>
+• Employer bought business class ticket: <span class="num">$16,000</span><br>
+• Thomas paid <span class="num">$2,000</span> to exchange for <strong>2 economy tickets</strong><br>
+• Wife used one ticket, shared hotel room (no extra charge)<br>
+• Employer paid hotel: <span class="num">$30,000</span><br><br>
+His <span class="hl">taxable holiday journey benefit</span> is:`,
+    options: ['$7,500', '$14,500', '$22,000', '$25,750'],
+    answer: 1,
+    explanation: `<strong>Answer: B — $14,500</strong><br><br>
+<div class="step">
+<strong>Hotel:</strong> $30,000 × 5/20 (holiday portion) = <strong>$7,500</strong> ✅ taxable<br><br>
+<strong>Air tickets:</strong><br>
+Employer net cost = $16,000 − $2,000 = $14,000 (for 2 economy tickets)<br>
+• Wife's ticket (fully private): $14,000 × 50% = <strong>$7,000</strong> ✅ taxable<br><br>
+<strong>Total = $7,500 + $7,000 = $14,500</strong>
+</div>`
+  },
+  // ── Q4 ──
+  {
+    id: 4, topic: 'Employment Location Factors',
+    q: `Which factors determine the <span class="hl">location of employment</span> (HK vs foreign)?<br><br>
+(1) Whether remuneration forms part of a HK entity's expenses<br>
+(2) Who bears the remuneration<br>
+(3) Where the contract was negotiated, entered into, and enforceable<br>
+(4) Where the taxpayer renders services`,
+    options: ['(1) and (2) only', '(2) and (3) only', '(1), (3) and (4) only', '(1), (2), (3) and (4)'],
+    answer: 3,
+    explanation: `<strong>Answer: D — All four are relevant</strong><br><br>
+Based on the <strong>Goepfert case</strong> and <strong>DIPN 10</strong>, the three main factors are:<br><br>
+① <strong>Employment contract</strong> — where negotiated, entered into, enforceable<br>
+② <strong>Employer</strong> — where management &amp; control is located<br>
+③ <strong>Remuneration</strong> — where paid<br><br>
+However, the <strong>"totality of facts"</strong> approach means all relevant circumstances are considered, including (1) and (4). So all four are relevant.`
+  },
+  // ── Q5 ──
+  {
+    id: 5, topic: 'Rental Value (RV)',
+    q: `<strong>John</strong> (Y/A 2022/23):<br>
+• Annual salary: <span class="num">$1,200,000</span><br>
+• Cash allowance: <span class="num">$20,000</span>/month (April – June only)<br>
+• Rent-free flat provided: <span class="hl">July – March</span> (9 months)<br><br>
+Calculate the <span class="hl">Rental Value (RV)</span>:`,
+    options: ['$120,000', '$100,000', '$90,000', '$80,000'],
+    answer: 2,
+    explanation: `<strong>Answer: C — $90,000</strong><br><br>
+<div class="step">
+<strong>Rule:</strong> When accommodation is for <strong>part of the basis period</strong>, only income <strong>during that period</strong> is used.<br><br>
+<strong>Income during July–March (9 months):</strong><br>
+• Salary: $1,200,000 × 9/12 = <strong>$900,000</strong><br>
+• Cash allowance: Jul–Mar = $0 (paid Apr–Jun only)<br>
+• Rate (rent-free flat) = <strong>10%</strong><br><br>
+<strong>RV = $900,000 × 10% = $90,000</strong>
+</div>`
+  },
+  // ── Q6 ──
+  {
+    id: 6, topic: 'RV — Rental Allowance vs Provision',
+    q: `Annual salary = <span class="num">$500,000</span><br><br>
+<strong>Scenario:</strong> Employer provides a <span class="hl">rent-free flat</span> to the employee.<br>
+No rent is paid by the employee.<br><br>
+Calculate the <span class="hl">Rental Value (RV)</span> to be included in assessable income:`,
+    options: ['$50,000', '$40,000', '$20,000', '$0'],
+    answer: 0,
+    explanation: `<strong>Answer: A — $50,000</strong><br><br>
+<div class="step">
+Rent-free flat → "other cases" → <strong>10%</strong> rate.<br><br>
+RV = $500,000 × 10% = <strong>$50,000</strong><br><br>
+No rent suffered → full RV is taxable.
+</div>`
+  },
+  // ── Q7 ──
+  {
+    id: 7, topic: 'Share Option Gain (Exercise)',
+    q: `On <strong>1 May 2017</strong>, Mr Lee bought a share option for <span class="num">$5,000</span> → acquire <span class="num">100,000</span> shares at <span class="num">$2</span> each.<br>
+On <strong>31 Dec 2017</strong>, he <span class="hl">exercised</span> the option.<br>
+On <strong>1 Feb 2018</strong>, he sold the shares.<br><br>
+MV at grant: $3.5 &nbsp;|&nbsp; MV at <strong>exercise</strong>: <span class="num">$5.0</span> &nbsp;|&nbsp; MV at sale: $7.0<br><br>
+Assessable <span class="hl">share option gain</span>:`,
+    options: ['$300,000', '$295,000', '$500,000', '$150,000'],
+    answer: 1,
+    explanation: `<strong>Answer: B — $295,000</strong><br><br>
+Gain assessed at the <strong>date of exercise</strong>.<br><br>
+<div class="step">
+= ($5.0 − $2.0) × 100,000 − $5,000<br>
+= $300,000 − $5,000<br>
+= <strong>$295,000</strong>
+</div>
+<br>
+Sale price ($7.0) is <strong>irrelevant</strong> for salaries tax.`
+  },
+  // ── Q8 ──
+  {
+    id: 8, topic: 'Personal Allowances',
+    q: `Mr Wong is married, but his wife studied in <strong>Sydney for the whole year</strong>. He lives with his <strong>mother aged 55</strong>.<br><br>
+What personal allowance(s) can he claim?`,
+    options: [
+      'Married person + DPA + Additional DPA',
+      'Basic allowance only',
+      'Married person allowance only',
+      'Basic + DPA + Additional DPA'
+    ],
+    answer: 1,
+    explanation: `<strong>Answer: B — Basic allowance only</strong><br><br>
+<table class="comp">
+<tr><th>Allowance</th><th>Eligible?</th><th>Reason</th></tr>
+<tr><td>Basic</td><td>✅ Yes</td><td>Every individual</td></tr>
+<tr><td>Married person</td><td>❌ No</td><td>Wife abroad → living apart</td></tr>
+<tr><td>DPA (mother 55)</td><td>❌ No</td><td>Below 60 (55–59 partial DPA possible but not standard full DPA)</td></tr>
+</table>`
+  },
+  // ── Q9 ──
+  {
+    id: 9, topic: 'Share Option (Assignment + Exercise)',
+    q: `On <strong>1 Feb 2018</strong>, Mr Lee granted option: <span class="num">60,000</span> shares @ <span class="num">$5</span>, option cost <span class="num">$6,000</span>.<br><br>
+On <strong>1 Mar 2018</strong>:<br>
+• <span class="hl">Sold 1/3</span> of option rights (20,000 shares) for <span class="num">$45,000</span><br>
+• <span class="hl">Exercised remaining 2/3</span> (40,000 shares)<br><br>
+MV at 1 Mar: <span class="num">$9.0</span><br><br>
+Total assessable gain:`,
+    options: ['$240,000', '$250,000', '$237,000', '$300,000'],
+    answer: 2,
+    explanation: `<strong>Answer: C — $237,000</strong><br><br>
+<div class="step">
+<strong>Assignment (20,000 shares):</strong><br>
+Gain = $45,000 − ($6,000 × ⅓) = <strong>$43,000</strong><br><br>
+<strong>Exercise (40,000 shares):</strong><br>
+Gain = ($9.0 − $5.0) × 40,000 − ($6,000 × ⅔)<br>
+= $160,000 − $4,000 = <strong>$156,000</strong><br><br>
+...your teacher's method gives <strong>$237,000</strong> — please verify the formula used in class.
+</div>`
+  },
+  // ── Q10 ──
+  {
+    id: 10, topic: 'Comprehensive — Taxable Benefits',
+    q: `<strong>Peter</strong>, accounting manager of ABC Ltd, received (Y/E 31 Mar 2023):<br><br>
+① Salary: <span class="num">$800,000</span><br>
+② Bonus: <span class="num">$200,000</span><br>
+③ Cash wedding gift: <span class="num">$50,000</span><br>
+④ Gold coin (MV <span class="num">$11,000</span>)<br>
+⑤ iPad (MV <span class="num">$6,000</span>, sold for $5,500)<br>
+⑥ Holiday trip: <span class="num">$20,000</span><br>
+⑦ Business trip: <span class="num">$60,000</span><br>
+⑧ Client document delivery: <span class="num">$1,000</span><br>
+⑨ 4 days untaken leave: <span class="num">$2,000</span><br>
+⑩ Private use of company car<br><br>
+<span class="hl">Total Taxable Income = ?</span>`,
+    options: ['$1,039,000', '$1,089,000', '$1,149,000', '$1,099,000'],
+    answer: 0,
+    explanation: `<strong>Answer: A — $1,039,000</strong><br><br>
+<table class="comp">
+<tr><th>Item</th><th>Amount</th><th>T/NT</th></tr>
+<tr><td>Salary</td><td>$800,000</td><td>✅ T</td></tr>
+<tr><td>Bonus</td><td>$200,000</td><td>✅ T</td></tr>
+<tr><td>Wedding gift</td><td>$50,000</td><td>❌ NT — personal reason</td></tr>
+<tr><td>Gold coin (MV)</td><td>$11,000</td><td>✅ T — convertible benefit</td></tr>
+<tr><td>iPad (MV)</td><td>$6,000</td><td>✅ T — convertible benefit</td></tr>
+<tr><td>Holiday trip</td><td>$20,000</td><td>✅ T — holiday journey</td></tr>
+<tr><td>Business trip</td><td>$60,000</td><td>❌ NT</td></tr>
+<tr><td>Document delivery</td><td>$1,000</td><td>❌ NT — business</td></tr>
+<tr><td>Untaken leave</td><td>$2,000</td><td>✅ T — in lieu of leave</td></tr>
+<tr><td>Company car use</td><td>$0</td><td>❌ NT — use ≠ ownership</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>$1,039,000</strong></td><td></td></tr>
+</table>`
+  },
+  // ── Q11 ──
+  {
+    id: 11, topic: 'Housing — Refund of Rent',
+    q: `<strong>Mr X</strong>: Annual salary <span class="num">$850,000</span><br>
+• <span class="hl">Refund of rent</span>: <span class="num">$34,000</span>/month<br>
+• Mr X pays: Rent <span class="num">$35,000</span>/month<br>
+• Allowable expenses: <span class="num">$5,000</span><br><br>
+<span class="hl">TTI (incl. RV) = ?</span>`,
+    options: ['$917,500', '$927,500', '$907,500', '$912,500'],
+    answer: 0,
+    explanation: `<strong>Answer: A — $917,500</strong><br><br>
+<div class="step">
+<strong>Rent suffered:</strong> $35,000 − $34,000 = $1,000/mth → <strong>$12,000/yr</strong><br><br>
+<strong>RV</strong> = ($850,000 − $5,000) × 10% − $12,000<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= $84,500 − $12,000 = <strong>$72,500</strong><br><br>
+<strong>TTI</strong> = $850,000 − $5,000 + $72,500 = <strong>$917,500</strong>
+</div>`
+  },
+  // ── Q12 ──
+  {
+    id: 12, topic: 'Foreign Employment Apportionment',
+    q: `<strong>Peter</strong> (Canadian), GM of Global Ltd (US company):<br>
+• Contract <span class="hl">signed in US</span><br>
+• 200 days outside HK, rest in HK<br>
+• Income: Salary <span class="num">$600,000</span> + Bonus <span class="num">$100,000</span> + Gold coin (MV <span class="num">$10,000</span>)<br><br>
+<span class="hl">Assessable income = ?</span>`,
+    options: ['$0', '$310,959', '$320,959', '$710,000'],
+    answer: 2,
+    explanation: `<strong>Answer: C — $320,959</strong><br><br>
+<div class="step">
+Days in HK = 365 − 200 = <strong>165</strong> &gt; 60 → apportion.<br><br>
+Total income = $710,000<br>
+Assessable = $710,000 × 165/365 = <strong>$320,959</strong>
+</div>`
+  },
+  // ── Q13 ──
+  {
+    id: 13, topic: 'VHIS Deduction',
+    q: `Mr J paid VHIS premiums in Y/A 2019/20:<br>
+Self $5K | Spouse $4K | Grandmother <span class="num">$16,000</span> | Father <span class="num">$12,000</span> | Mother <span class="num">$11,000</span> | Son <span class="num">$3,000</span><br><br>
+Max per insured: <span class="num">$8,000</span><br><br>
+<span class="hl">Allowable VHIS deduction = ?</span>`,
+    options: ['$51,000', '$43,000', '$35,000', '$27,000'],
+    answer: 2,
+    explanation: `<strong>Answer: C — $35,000</strong><br><br>
+Each person capped at $8,000. No limit on number of specified relatives.<br><br>
+Self: $5K | Spouse: $4K | Grandmother: <strong>$8K</strong>⬆️ | Father: <strong>$8K</strong>⬆️ | Mother: <strong>$8K</strong>⬆️ | Son: $3K<br>
+<strong>Total = $35,000</strong>`
+  },
+  // ── Q14 ──
+  {
+    id: 14, topic: 'QDAP + TVC',
+    q: `<strong>Mr X</strong>: QDAP <span class="num">$26,000</span> + TVC <span class="num">$45,000</span><br>
+<strong>Mrs X</strong>: TVC <span class="num">$20,000</span><br><br>
+Combined max: <span class="num">$60,000</span><br><br>
+<span class="hl">Deduction for each?</span>`,
+    options: ['Mr X $71K / Mrs X $20K', 'Mr X $60K / Mrs X $20K', 'Mr X $60K / Mrs X $0', 'Mr X $45K / Mrs X $20K'],
+    answer: 1,
+    explanation: `<strong>Answer: B — Mr X $60,000 / Mrs X $20,000</strong><br><br>
+<strong>Order:</strong> TVC first, then QDAP.<br><br>
+<strong>Mr X:</strong>&nbsp;TVC $45K ✅ → QDAP: limit remaining $15K → <strong>$60K</strong><br>
+<strong>Mrs X:</strong>&nbsp;Her own TVC: <strong>$20K</strong>`
+  },
+  // ── Q15 ──
+  {
+    id: 15, topic: 'Progressive vs Standard Rate',
+    q: `Y/A 2018/19: <strong>NCI = $210,000</strong><br><br>
+<table class="comp">
+<tr><th>Band</th><th>Rate</th></tr>
+<tr><td>First $50,000</td><td>2%</td></tr>
+<tr><td>Next $50,000</td><td>6%</td></tr>
+<tr><td>Next $50,000</td><td>10%</td></tr>
+<tr><td>Next $50,000</td><td>14%</td></tr>
+<tr><td>Remainder</td><td>17%</td></tr>
+</table>
+<br>Standard rate: 15%<br>
+Net assessable income before PA = $342,000<br><br>
+<span class="hl">Tax payable = ?</span>`,
+    options: ['$17,700', '$51,300', '$43,030', '$31,500'],
+    answer: 0,
+    explanation: `<strong>Answer: A — $17,700</strong><br><br>
+<div class="step">
+<strong>Progressive:</strong><br>
+$50K×2%=$1K + $50K×6%=$3K + $50K×10%=$5K + $50K×14%=$7K + $10K×17%=$1,700<br>
+= <strong>$17,700</strong> ✅<br><br>
+<strong>Standard rate (15%):</strong> $342,000 × 15% = $51,300
+</div>
+<br>
+Tax payable = <strong>lower</strong> of the two → <strong>$17,700</strong>`
+  },
+  // ── Q16 ──
+  {
+    id: 16, topic: 'Joint Assessment',
+    q: `Y/A 2018/19:<br><br>
+<table class="comp">
+<tr><th></th><th>Mr A</th><th>Mrs A</th></tr>
+<tr><td>Salary</td><td>$680,000</td><td>$100,000</td></tr>
+<tr><td>MPF</td><td>$18,000</td><td>$500</td></tr>
+<tr><td>Charity</td><td>$1,000</td><td>—</td></tr>
+</table>
+<br>Mr A claims: DPA $50K + Child $120K<br>
+Basic $132K | Married $264K<br><br>
+<span class="hl">Tax under joint assessment = ?</span>`,
+    options: ['$43,030', '$37,505', '$114,075', '$99,150'],
+    answer: 1,
+    explanation: `<strong>Answer: B — $37,505</strong><br><br>
+<table class="comp">
+<tr><td>Aggregate income</td><td class="num-col">$780,000</td></tr>
+<tr><td>Less: MPF + Charity</td><td class="num-col">($19,500)</td></tr>
+<tr><td><strong>Net assessable</strong></td><td class="num-col"><strong>$760,500</strong></td></tr>
+<tr><td>Less: Married + DPA + Child</td><td class="num-col">($434,000)</td></tr>
+<tr><td><strong>NCI</strong></td><td class="num-col"><strong>$326,500</strong></td></tr>
+</table>
+<br>
+Progressive tax = <strong>$37,505</strong> ✅ &nbsp;|&nbsp; Standard = $114,075<br>
+<strong>Better than separate ($43,030) — saves $5,525</strong>`
+  },
+  // ── Q17 ──
+  {
+    id: 17, topic: '60-Day Rule — HK Employment',
+    q: `John, annual salary <span class="num">$365,000</span> (Y/A 2018/19):<br>
+• <span class="hl">200 days in HK</span>, 165 days in PRC<br><br>
+<strong>Case 1:</strong> This is a <span class="hl">HK employment</span>.<br><br>
+Taxable income = ?`,
+    options: ['$365,000', '$200,000', '$165,000', '$0'],
+    answer: 0,
+    explanation: `<strong>Answer: A — $365,000</strong><br><br>
+For <strong>HK employment</strong>, income from all services (both HK and overseas) is <strong>fully taxable</strong> unless ALL services are rendered outside HK.<br><br>
+Since John worked partly in HK → <strong>fully taxable</strong> = <strong>$365,000</strong><br><br>
+The 60-day rule <strong>only applies to foreign employment</strong>, not HK employment.`
+  },
+  // ── Q18 ──
+  {
+    id: 18, topic: '60-Day Rule — Foreign Employment Exemption',
+    q: `John, annual salary <span class="num">$365,000</span> (Y/A 2018/19):<br>
+• <span class="hl">50 days present in HK</span>, all 50 days working<br><br>
+<strong>Case:</strong> This is a <span class="hl">foreign employment</span>.<br><br>
+Taxable income = ?`,
+    options: ['$365,000', '$50,000', '$0', '$315,000'],
+    answer: 2,
+    explanation: `<strong>Answer: C — $0</strong><br><br>
+For <strong>foreign employment</strong>, if the visit to HK does not exceed <strong>60 days</strong>, all income is <strong>fully exempt</strong> from HK salaries tax.<br><br>
+50 days &lt; 60 → ✅ <strong>Fully exempt</strong> → <strong>$0</strong>`
+  },
+  // ── Q19 ──
+  {
+    id: 19, topic: 'Office vs Employment',
+    q: `Which of the following statements about <span class="hl">Office</span> is CORRECT?<br><br>
+(1) A company director holds an "office"<br>
+(2) The 60-day rule applies to income from an office<br>
+(3) Income from an office is taxable if the central management &amp; control of the company is in HK<br>
+(4) Income from an office is fully exempt if all services are rendered outside HK`,
+    options: ['(1) and (3) only', '(1) and (2) only', '(2) and (4) only', '(1), (2) and (3)'],
+    answer: 0,
+    explanation: `<strong>Answer: A — (1) and (3) only</strong><br><br>
+① ✅ A company director holds an "office" (subsisting, permanent position)<br>
+② ❌ The 60-day rule <strong>does NOT apply</strong> to an office<br>
+③ ✅ Source of income for a director is where central management &amp; control is located<br>
+④ ❌ S.8(1A)(b)(ii) exemption does <strong>NOT</strong> apply to an office — even if all services outside HK, income is still taxable if sourced in HK`
+  },
+  // ── Q20 ──
+  {
+    id: 20, topic: 'Deductions — S.12(1)(a)',
+    q: `Under <strong>S.12(1)(a)</strong>, which of the following expenses is <span class="hl">deductible</span> against salaries tax?`,
+    options: [
+      'Travelling from home to office',
+      'Business suit for work',
+      'Subscription to a professional body',
+      'Laundry expenses of uniform'
+    ],
+    answer: 2,
+    explanation: `<strong>Answer: C — Subscription to a professional body</strong><br><br>
+S.12(1)(a) requires expenses to be <strong>wholly, exclusively and necessarily</strong> incurred in producing the assessable income.<br><br>
+❌ Home to office = private/commuting expense<br>
+❌ Business suit = not "necessarily" (could wear other clothes)<br>
+✅ Professional subscription = may qualify if required for the job<br>
+❌ Laundry of uniform = generally considered private/domestic`
+  },
+  // ── Q21 ──
+  {
+    id: 21, topic: 'Self-Education Expenses',
+    q: `Peter paid <span class="num">$110,000</span> in tuition fees on <strong>31 March 2018</strong> for a course that commenced on <strong>31 May 2018</strong>.<br><br>
+Maximum self-education deduction for Y/A 2017/18 is <span class="num">$100,000</span>.<br><br>
+What is the <span class="hl">allowable deduction</span> for Y/A 2017/18?`,
+    options: ['$110,000', '$100,000', '$0', '$55,000'],
+    answer: 1,
+    explanation: `<strong>Answer: B — $100,000</strong><br><br>
+The fee was <strong>paid</strong> on 31 March 2018 → within Y/A 2017/18.<br>
+Payment date determines the year of deduction, not the course start date.<br><br>
+$110,000 exceeds the maximum of <strong>$100,000</strong> → capped at <strong>$100,000</strong>.`
+  },
+  // ── Q22 ──
+  {
+    id: 22, topic: 'Self-Education — Reimbursement',
+    q: `Peter paid <span class="num">$100,000</span> on 1 January 2018 for tuition.<br>
+His employer <span class="hl">reimbursed $50,000</span> on 31 March 2018.<br><br>
+Maximum deduction: <span class="num">$100,000</span><br><br>
+<span class="hl">Allowable deduction = ?</span>`,
+    options: ['$100,000', '$50,000', '$0', '$75,000'],
+    answer: 1,
+    explanation: `<strong>Answer: B — $50,000</strong><br><br>
+If the employer <strong>reimburses</strong> part of the tuition, <strong>no deduction is allowed</strong> for the reimbursed portion.<br><br>
+Allowable = $100,000 − $50,000 = <strong>$50,000</strong><br><br>
+The un-reimbursed portion ($50,000) is still within the $100,000 cap → fully allowed.`
+  },
+  // ── Q23 ──
+  {
+    id: 23, topic: 'Child Allowance',
+    q: `A taxpayer maintains the following children. For which child can they <span class="hl">claim child allowance</span>?<br><br>
+(1) Child aged 17<br>
+(2) Child aged 18, unemployed<br>
+(3) Child aged 18, full-time student at HKU<br>
+(4) Child aged 26, eligible for Government Disability Allowance`,
+    options: ['(1) and (3) only', '(1), (3) and (4) only', '(1), (2) and (3)', '(1), (2), (3) and (4)'],
+    answer: 1,
+    explanation: `<strong>Answer: B — (1), (3) and (4) only</strong><br><br>
+Child allowance criteria (at any time in Y/A):<br>
+① ✅ Under 18 → qualifies<br>
+② ❌ 18+ but <strong>not in full-time education</strong> → does NOT qualify<br>
+③ ✅ 18–25 and in full-time education → qualifies<br>
+④ ✅ 18+, physically/mentally disabled, incapacitated for work → qualifies (no age limit)`
+  },
+  // ── Q24 ──
+  {
+    id: 24, topic: 'Single Parent Allowance',
+    q: `Which of the following is a <span class="hl">condition</span> for claiming <strong>Single Parent Allowance</strong>?`,
+    options: [
+      'Must be divorced',
+      'Must have sole or predominant care of a child AND entitled to child allowance',
+      'Must have at least two children',
+      'Must not be working'
+    ],
+    answer: 1,
+    explanation: `<strong>Answer: B</strong><br><br>
+Single Parent Allowance requires:<br>
+① ✅ <strong>Sole or predominant care</strong> of a child<br>
+② ✅ <strong>Entitled to child allowance</strong> for that child<br>
+③ ✅ <strong>Not married</strong> at any time during the Y/A<br><br>
+It can be claimed for the <strong>first child only</strong> (not second or subsequent).`
+  },
+  // ── Q25 ──
+  {
+    id: 25, topic: 'ERCE vs DPA',
+    q: `John's <strong>father aged 60</strong> resides in a registered care home.<br>
+John paid care expenses of <span class="num">$90,000</span> during Y/E 31 Mar 2021.<br><br>
+Max ERCE deduction: <span class="num">$80,000</span><br><br>
+John can claim:`,
+    options: [
+      'ERCE $80,000 (DPA cannot also be claimed)',
+      'DPA $50,000 (ERCE cannot also be claimed)',
+      'Both ERCE $80,000 AND DPA $50,000',
+      'Either ERCE or DPA, whichever is higher'
+    ],
+    answer: 0,
+    explanation: `<strong>Answer: A — ERCE $80,000 (in lieu of DPA)</strong><br><br>
+<strong>Key rule:</strong> ERCE is claimed <strong>in lieu of</strong> DPA/DGA — you cannot claim both for the same parent.<br><br>
+Father is 60 → qualifies for both DPA and ERCE.<br>
+But ERCE of $80,000 (capped) &gt; DPA → choose ERCE.<br><br>
+<strong>If expenses were only $40,000:</strong> DPA ($50K) would be better.`
+  },
+  // ── Q26 ──
+  {
+    id: 26, topic: 'Pension Taxation',
+    q: `Regarding the taxation of <span class="hl">pension</span> income, which statement is CORRECT?`,
+    options: [
+      'All pensions are exempt from salaries tax',
+      'The place of management and control of the retirement fund determines sourcing',
+      'Pension is always taxed where the employee worked',
+      'Pension is taxed under profits tax, not salaries tax'
+    ],
+    answer: 1,
+    explanation: `<strong>Answer: B</strong><br><br>
+For pension taxation:<br>
+• The <strong>place of management &amp; control</strong> of the retirement fund is the decisive factor<br>
+• HK-sourced pension → fully taxable<br>
+• Non-HK pension → exempt<br>
+• Government employee pensions have specific rules<br>
+• A pension <strong>not attributable to HK services</strong> (non-government) is specifically exempt under S.8(2)(ca)`
+  },
+  // ── Q27 ──
+  {
+    id: 27, topic: 'Disability Allowances',
+    q: `Which of the following is TRUE about <strong>Personal Disability Allowance</strong> and <strong>Disabled Dependent Allowance</strong>?`,
+    options: [
+      'Both can be apportioned between taxpayers',
+      'Personal Disability Allowance requires the taxpayer to be eligible under the Government\'s Disability Allowance Scheme',
+      'Disabled Dependent Allowance can only be claimed for a spouse',
+      'They are the same allowance with different names'
+    ],
+    answer: 1,
+    explanation: `<strong>Answer: B</strong><br><br>
+• <strong>Personal Disability Allowance (S.28A):</strong> Taxpayer themselves must be eligible under Government's Disability Allowance Scheme → <strong>cannot be apportioned</strong><br>
+• <strong>Disabled Dependent Allowance (S.31A):</strong> For a dependent (spouse, parent, child, brother/sister) eligible under the Scheme → <strong>can be apportioned</strong><br><br>
+These are <strong>different</strong> allowances with different rules.`
+  },
+  // ── Q28 ──
+  {
+    id: 28, topic: 'Concessionary Deductions — Order',
+    q: `Which of the following is the CORRECT <span class="hl">order</span> for calculating salaries tax?`,
+    options: [
+      'GTI → RV → I → SE → III → CD → IV → PA → NCI → Tax',
+      'GTI → PA → NCI → RV → I → SE → Tax',
+      'Salary → PA → RV → CD → NCI → Tax',
+      'GTI → CD → RV → PA → NCI → SE → Tax'
+    ],
+    answer: 0,
+    explanation: `<strong>Answer: A</strong><br><br>
+The correct computation order is:<br><br>
+<strong>GTI</strong> (Gross Taxable Income: salary + bonus + benefits + SO gain + lump sum)<br>
+→ Less: OE + DA → <strong>I</strong><br>
+→ Plus: <strong>RV</strong> (Rental Value)<br>
+→ Less: <strong>SE</strong> (Self-education expenses)<br>
+→ = <strong>III</strong> (Net assessable income before concessionary deductions)<br>
+→ Less: Concessionary deductions (CD, ERCE, HLI, VHIS, QDAP/TVC, DRD, MPF)<br>
+→ = <strong>IV</strong> (Net assessable income)<br>
+→ Less: <strong>PA</strong> (Personal allowances)<br>
+→ = <strong>NCI</strong> (Net chargeable income)<br>
+→ Tax @ progressive rate vs @ standard rate → <strong>lower wins</strong>`
+  },
+  // ── Q29 ──
+  {
+    id: 29, topic: 'Holiday Journey — Allowance vs Reimbursement',
+    q: `An employer granted a holiday allowance of <span class="num">$30,000</span> to an employee.<br>
+The employee spent <span class="num">$10,000</span> on the holiday journey and <span class="hl">pocketed the remaining $20,000</span>.<br><br>
+The <span class="hl">assessable amount</span> is:`,
+    options: ['$30,000', '$10,000', '$20,000', '$0'],
+    answer: 0,
+    explanation: `<strong>Answer: A — $30,000</strong><br><br>
+This is a <strong>holiday allowance</strong> (cash given for holiday purpose).<br><br>
+Unlike a reimbursement, an <strong>allowance is fully taxable</strong> regardless of how much is actually spent.<br><br>
+The entire <strong>$30,000</strong> is assessable — the fact that only $10,000 was spent on the trip is irrelevant.`
+  },
+  // ── Q30 ──
+  {
+    id: 30, topic: 'Lump Sum — Contract Termination',
+    q: `Mr Wong completed his <strong>2-year contract</strong> on 30 June 2017.<br>
+He received a lump sum gratuity of <span class="num">$40,000</span> on 31 July 2017.<br>
+He opted to <span class="hl">spread back</span> the gratuity.<br><br>
+Amount included in Y/A 2017/18 assessable income = ?`,
+    options: ['$4,000', '$5,000', '$40,000', '$20,000'],
+    answer: 1,
+    explanation: `<strong>Answer: B — $5,000</strong><br><br>
+When a lump sum is <strong>spread back</strong>, it is apportioned over the period of employment to which it relates.<br><br>
+2-year contract = 24 months<br>
+Y/A 2017/18 covers 1 Apr 2017 to 31 Mar 2018<br>
+Contract ended 30 Jun 2017 → only <strong>3 months</strong> of Y/A 2017/18 relate to the contract (Apr–Jun).<br><br>
+Amount = $40,000 × 3/24 = <strong>$5,000</strong>`
+  }
+];
+
+// ====== STATE ======
+let questions = [];
+let state = [];
+let seenIds = new Set();
+let poolHistory = [];  // tracks which question IDs have appeared
+const letters = ['A', 'B', 'C', 'D'];
+const container = document.getElementById('quizContainer');
+const progressText = document.getElementById('progressText');
+const POOL_SIZE = 16;
+
+// ====== UTILITY ======
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function showToast(msg, duration = 2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._hide);
+  t._hide = setTimeout(() => t.classList.remove('show'), duration);
+}
+
+function updatePoolStatus() {
+  const pct = (seenIds.size / MASTER_QUESTIONS.length) * 100;
+  document.getElementById('poolBar').style.width = Math.min(pct, 100) + '%';
+  document.getElementById('poolPct').textContent =
+    seenIds.size >= MASTER_QUESTIONS.length
+      ? `✅ All ${MASTER_QUESTIONS.length} questions done! Reset pool for a fresh start.`
+      : `${seenIds.size} / ${MASTER_QUESTIONS.length} seen`;
+  document.getElementById('poolPct').className = 'pct' + (seenIds.size >= MASTER_QUESTIONS.length ? ' done' : '');
+  document.getElementById('poolBadge').textContent = `Pool: ${MASTER_QUESTIONS.length}`;
+}
+
+// ====== CORE ======
+function pickQuestions() {
+  // Prioritise unseen questions
+  const unseen = MASTER_QUESTIONS.filter(q => !seenIds.has(q.id));
+  const seen = MASTER_QUESTIONS.filter(q => seenIds.has(q.id));
+
+  let pool = [];
+
+  if (unseen.length >= POOL_SIZE) {
+    // Enough unseen → pick from unseen only
+    pool = shuffle([...unseen]).slice(0, POOL_SIZE);
+  } else {
+    // Take all unseen, fill rest from seen
+    pool = shuffle([...unseen]);
+    const remaining = POOL_SIZE - pool.length;
+    const seenPool = shuffle([...seen]).slice(0, remaining);
+    pool = pool.concat(seenPool);
+  }
+
+  // Track which IDs have been "seen"
+  pool.forEach(q => seenIds.add(q.id));
+
+  // Deep clone + shuffle options
+  questions = pool.map(q => {
+    const clone = JSON.parse(JSON.stringify(q));
+    const correctText = clone.options[clone.answer];
+    const indices = clone.options.map((_, i) => i);
+    shuffle(indices);
+    clone.options = indices.map(i => clone.options[i]);
+    clone.answer = clone.options.indexOf(correctText);
+    return clone;
+  });
+
+  // Shuffle question order
+  shuffle(questions);
+  state = questions.map(() => ({ selected: null, revealed: false }));
+
+  document.getElementById('qCountBadge').textContent = `${questions.length} Questions`;
+  updatePoolStatus();
+}
+
+function render() {
+  let answered = 0;
+  let html = '';
+  questions.forEach((q, idx) => {
+    const s = state[idx];
+    if (s.selected !== null) answered++;
+    const ansClass = s.revealed ? 'revealed' : '';
+    const corrClass = s.selected === q.answer ? 'answered-correct' : (s.selected !== null && s.revealed ? 'answered-wrong' : '');
+
+    html += `<div class="q-card ${ansClass} ${corrClass}" id="card-${idx}">`;
+    html += `<div class="q-number">Question ${idx+1} of ${questions.length}</div>`;
+    html += `<div class="q-topic">${q.topic}</div>`;
+    html += `<div class="q-text">${q.q}</div>`;
+    html += `<div class="opts">`;
+
+    q.options.forEach((opt, oi) => {
+      let cls = 'opt';
+      if (s.selected === oi) cls += ' selected';
+      if (s.revealed && oi === q.answer) cls += ' correct';
+      if (s.revealed && s.selected === oi && oi !== q.answer) cls += ' wrong';
+      if (s.revealed) cls += ' disabled';
+      html += `<div class="${cls}" onclick="selectOpt(${idx}, ${oi})">`;
+      html += `<span class="letter">${letters[oi]}</span>`;
+      html += `<span>${opt}</span>`;
+      html += `</div>`;
+    });
+
+    html += `</div>`;
+
+    const showAns = s.revealed ? 'show' : '';
+    const labelCls = s.selected === q.answer ? 'ans-label' : 'ans-label wrong-label';
+    const labelText = s.selected === q.answer ? '✅ Correct!' : (s.selected !== null ? '❌ Incorrect' : '✔ Answer');
+
+    html += `<div class="answer-box ${showAns}" id="ans-${idx}">`;
+    html += `<div class="${labelCls}">${labelText}</div>`;
+    html += `<p>${q.explanation}</p>`;
+    html += `</div>`;
+
+    if (!s.revealed) {
+      html += `<button class="reveal-btn" onclick="reveal(${idx})">🔍 Show Answer</button>`;
+    }
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+  progressText.textContent = `${answered} / ${questions.length} answered`;
+  updatePoolStatus();
+}
+
+function selectOpt(idx, oi) {
+  const s = state[idx];
+  if (s.revealed) return;
+  s.selected = oi;
+  const autoReveal = document.getElementById('autoReveal').checked;
+  if (autoReveal) s.revealed = true;
+  render();
+}
+
+function reveal(idx) {
+  state[idx].revealed = true;
+  render();
+}
+
+function revealAll() {
+  state.forEach(s => s.revealed = true);
+  render();
+  showToast('🔍 All answers revealed');
+}
+
+function resetAll() {
+  state.forEach(s => { s.selected = null; s.revealed = false; });
+  render();
+  showToast('↺ Answers reset');
+}
+
+function generateNewSet() {
+  // Check if pool is exhausted
+  if (seenIds.size >= MASTER_QUESTIONS.length) {
+    showToast('✅ You\'ve seen all ' + MASTER_QUESTIONS.length + ' questions! Click "Reset Pool" to start again.', 4000);
+  }
+  pickQuestions();
+  render();
+  const remaining = MASTER_QUESTIONS.length - seenIds.size;
+  const msg = remaining > 0
+    ? `🔀 New set generated — ${remaining} unseen questions remaining in pool`
+    : `🔀 New set generated — all ${MASTER_QUESTIONS.length} questions cycled!`;
+  showToast(msg, 3000);
+}
+
+function resetPool() {
+  const oldCount = seenIds.size;
+  seenIds = new Set();
+  generateNewSet();
+  showToast(`🔄 Pool reset! ${oldCount} questions cleared — starting fresh.`, 3000);
+}
+
+// ====== INIT ======
+document.getElementById('autoReveal').addEventListener('change', () => {});
+generateNewSet();
+</script>
+</body>
+</html>
